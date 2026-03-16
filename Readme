@@ -1,1 +1,62 @@
-Robotics-FYP-Mathematical-Modelling
+# Robotics FYP – Mathematical Modelling
+
+Symbolic kinematics and dynamics derivations for a 6-DOF serial robot arm, created as part of a Final Year Project (FYP). This repository contains a Jupyter notebook that uses **SymPy** to compute forward kinematics, Jacobians, and common rigid‑body dynamics terms (e.g., inertia matrix, Coriolis matrix, gravity vector) from a Denavit–Hartenberg (DH) model.
+
+> Primary artifact: `RoboticsFYP.ipynb` (works in Google Colab or a local Jupyter environment).
+
+## Contents
+
+- `RoboticsFYP.ipynb` – main notebook with the symbolic derivations and printed results
+- `Readme` – this document
+
+## What the notebook does
+
+The notebook builds a **6-DOF DH model** and then derives key quantities symbolically:
+
+1. **Model definition**
+   - Joint variables: `th1 … th6`
+   - DH parameters (as used in the notebook):
+     - `d = [0.150, 0, 0, 0.175, 0, 0.065]` (meters)
+     - `a = [0, 0.110, 0, 0, 0, 0]` (meters)
+     - `alpha = [pi/2, 0, pi/2, pi/2, -pi/2, 0]`
+
+2. **Forward kinematics**
+   - Constructs the homogeneous transforms `T01 … T06` using a DH transform function.
+
+3. **Origins and axes extraction**
+   - Extracts each frame origin `o[i]` and axis `z[i]` from the transforms, which are used for Jacobian derivations.
+
+4. **Center of mass (CoM) locations**
+   - Approximates link CoM positions along the link length (half of `a[i]` if the link is along x, otherwise half of `d[i]` if along z).
+
+5. **Jacobian matrices**
+   - Computes **linear Jacobians** `Jv[i]` and **angular Jacobians** `Jw[i]` for each link CoM.
+   - Prints the Jacobians link‑by‑link (LINK 1 … LINK 6).
+
+6. **Approximate dynamic parameters**
+   - Assumes a constant density (`rho = 7800 kg/m^3`, “cheap steel”)
+   - Approximates link geometry as cylinders with user‑defined radii
+   - Computes link masses and inertia tensors
+
+7. **Rigid‑body dynamics terms**
+   - **Inertia matrix**: `M(q)`
+   - **Coriolis/centrifugal matrix**: `C(q, dq)`
+   - **Gravity vector**: `G(q)`
+
+## Requirements
+
+### Option A: Run in Google Colab (recommended)
+
+Open the notebook directly from GitHub in Colab:
+
+- Use the **“Open in Colab”** badge at the top of `RoboticsFYP.ipynb`, or
+- Open Colab and load the notebook from this repository.
+
+### Option B: Run locally
+
+1. Install Python 3.10+ (3.8+ may work, but 3.10+ is recommended).
+2. Create and activate a virtual environment.
+3. Install dependencies:
+
+```bash
+pip install sympy jupyter
